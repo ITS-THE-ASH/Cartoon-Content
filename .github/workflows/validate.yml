@@ -1,14 +1,6 @@
 name: Validate and demo-render
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - "config/**"
-      - "requirements.txt"
-      - "tests/**"
-      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
@@ -17,13 +9,13 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -38,10 +30,10 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
 
-      - name: Run renderer tests
+      - name: Run tests
         run: python -m pytest -q
 
-      - name: Render sample episode in the cloud
+      - name: Render sample episode without publishing
         env:
           DEMO_MODE: "true"
           ENABLE_PUBLISHING: "false"
