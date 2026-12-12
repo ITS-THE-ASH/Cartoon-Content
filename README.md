@@ -1,26 +1,27 @@
 # Cartoon Content Factory
 
-A fully cloud-hosted workflow for two unattended cartoon Shorts/Reels per day.
+A cloud-hosted cartoon Shorts/Reels project. The original procedural renderer is retained for technical tests, but it is not approved for public posting.
 
-## What each run does
+## New series: Leo & Rio's Adventures
 
-1. Uses the Gemini Developer API free tier for a story when an optional key is configured.
-2. Falls back to built-in original story templates when the key is missing, the free quota is exhausted, the model is unavailable, or the API is offline.
-3. Renders six distinct environment scenes with recurring shaded character rigs and frame-by-frame 2.5D movement.
-4. Adds generated narration, original synthesized background music, and on-screen subtitles.
-5. Produces a 720×1280 H.264 vertical MP4.
-6. Publishes to YouTube and Instagram when the official account credentials are configured and publishing is enabled.
+- Character reference and continuity rules: `series/leo_rio/character_bible.md`
+- Pilot episode: `series/leo_rio/episodes/001_the_little_red_kite.json`
+- Structured episode validation: `app/series_blueprint.py`
 
-No Google Flow use, no daily file handling, no local PC, no paid APIs and no paid hosting fallback. Instagram's video source is temporarily stored in your own Google Drive and removed after Meta finishes processing it.
+The pilot uses six visually specified scenes, a single recurring child character (Leo), and a recurring scarlet macaw (Rio). Every scene defines camera placement, motion, required visible objects, dialogue, narration and sound effects. The visual requirements are explicit so a future generative provider can be checked against the script rather than accepting unrelated images.
 
-## Visual scope
+## Production status
 
-This is illustrated 2.5D motion graphics, not true 3D character animation or generative text-to-video. The renderer is designed to work on free cloud CPU runners and can continue when Gemini is unavailable.
+**Automatic schedule and publishing are paused.** The existing GitHub CPU renderer creates illustrated 2.5D motion graphics; it does not create the reference-matched cinematic AI scenes shown in the user's park sample. We will not publish its output as Leo & Rio episodes.
 
-## Setup
+The next production step is integration of a reference-image-aware image/video generation provider. Google Flow credits are available through its consumer interface, but the Gemini Developer API's current pricing lists video generation (Veo 3.1) as paid, with no free API tier. A Flow subscription does not automatically make unattended API video generation free. See the official [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) and [Google Flow](https://labs.google/fx/tools/flow).
 
-Read docs/SETUP.md. Publishing stays OFF until ENABLE_PUBLISHING=true and the individual ENABLE_YOUTUBE_PUBLISHING / ENABLE_INSTAGRAM_PUBLISHING switches are configured.
+## Audio and technical validation
 
-## Schedule
+The repository includes the Kokoro neural TTS path and scene-length pacing. Python unit tests run on pushes. Demo-render validation is separate from social publishing.
 
-12:00 and 19:00 India Standard Time. GitHub scheduled workflows can start late and provider quotas/policies can change.
+## Safety gates
+
+- Publishing remains disabled until three complete Leo & Rio episodes are reviewed and approved.
+- Never enable the YouTube/Instagram publishing switches from the old workflow for unreviewed renders.
+- Preserve the character reference and scene requirements for every episode.
