@@ -84,6 +84,48 @@ def _flower(draw, x, y, scale=1.0):
     draw.ellipse((x-12*s, y-12*s, x+12*s, y+12*s), fill="#F8D35C")
 
 
+
+def _draw_shell(draw, x, y, scale=1.0):
+    s = scale
+    draw.pieslice((x-52*s, y-52*s, x+52*s, y+52*s), 180, 360,
+                  fill="#EACB9B", outline="#9E7650", width=4)
+    draw.rectangle((x-51*s, y-5*s, x+51*s, y+18*s), fill="#EACB9B",
+                   outline="#9E7650", width=3)
+    for dx in (-38, -19, 0, 19, 38):
+        draw.line((x, y-5*s, x+dx*s, y-43*s), fill="#B68A5E", width=3)
+    draw.arc((x-54*s, y-16*s, x+54*s, y+23*s), 0, 180, fill="#F6E3BB", width=5)
+    draw.ellipse((x-7*s, y-8*s, x+7*s, y+6*s), fill="#D59B66")
+
+
+def _draw_turtle(draw, x, y, scale=1.0, phase=0.0):
+    s = scale
+    bob = math.sin(phase*2*math.pi)*5*s
+    yy = y + bob
+    # Four flippers, shell, neck and head form a recognisable sea turtle.
+    draw.ellipse((x-76*s, yy-14*s, x-28*s, yy+22*s), fill="#55A86C", outline="#28694A", width=3)
+    draw.ellipse((x+26*s, yy-14*s, x+74*s, yy+22*s), fill="#55A86C", outline="#28694A", width=3)
+    draw.ellipse((x-58*s, yy+15*s, x-14*s, yy+49*s), fill="#65B777", outline="#28694A", width=3)
+    draw.ellipse((x+14*s, yy+15*s, x+58*s, yy+49*s), fill="#65B777", outline="#28694A", width=3)
+    draw.ellipse((x-52*s, yy-38*s, x+52*s, yy+38*s), fill="#B9824C", outline="#654A36", width=5)
+    draw.arc((x-43*s, yy-31*s, x+43*s, yy+33*s), 180, 360, fill="#E6B875", width=4)
+    draw.line((x, yy-34*s, x, yy+34*s), fill="#785137", width=3)
+    draw.line((x-45*s, yy, x+45*s, yy), fill="#785137", width=3)
+    draw.ellipse((x+37*s, yy-20*s, x+93*s, yy+23*s), fill="#73C783", outline="#28694A", width=3)
+    draw.ellipse((x+69*s, yy-9*s, x+78*s, yy+1*s), fill="#172C2B")
+    draw.arc((x+65*s, yy-1*s, x+85*s, yy+13*s), 5, 160, fill="#28694A", width=2)
+
+
+def _draw_seaweed(draw, x, base, phase=0.0, scale=1.0):
+    s = scale
+    for offset in (-18, 0, 18):
+        sway = math.sin(phase*2*math.pi + offset)*12*s
+        draw.line((x+offset*s, base, x+offset*s+sway, base-95*s),
+                  fill="#3B9B78", width=max(4, int(9*s)))
+        draw.ellipse((x+offset*s+sway-15*s, base-82*s,
+                      x+offset*s+sway+15*s, base-52*s),
+                     fill="#5AB88A", outline="#28795F", width=2)
+
+
 def draw_story_background(draw, scene, story, index, phase, world):
     """Draw a rooftop-specific setting instead of a generic city street."""
     if not _is_rooftop(story, scene):
@@ -102,6 +144,35 @@ def draw_story_background(draw, scene, story, index, phase, world):
 def draw_story_props(draw, scene, story, index, phase, world):
     """Draw the actual objects named by a scene; return True when handled."""
     prop = str(scene.get("prop", "")).lower()
+    title = str(story.get("title", "")).lower()
+    if "shell that sang" in title:
+        if index == 0:
+            _draw_shell(draw, 360, 760, 1.15)
+        elif index == 1:
+            _draw_shell(draw, 360, 760, 1.35)
+            for x in (305, 415):
+                draw.ellipse((x-7, 690, x+7, 704), fill="#EAFBFF")
+        elif index == 2:
+            _draw_turtle(draw, 565, 735, 0.9, phase)
+            draw.ellipse((315, 755, 405, 805), fill="#F5C65A", outline="#9A6C35", width=3)
+            draw.polygon([(320, 780), (290, 755), (290, 805)], fill="#F5C65A")
+        elif index == 3:
+            _draw_seaweed(draw, 570, 1045, phase, 1.0)
+            _draw_seaweed(draw, 105, 1045, phase+0.3, 0.8)
+            _draw_turtle(draw, 570, 735, 0.8, phase)
+        elif index == 4:
+            _draw_turtle(draw, 570, 755, 1.05, phase)
+            _draw_shell(draw, 360, 775, 0.9)
+            for x in (315, 405):
+                draw.ellipse((x, 700, x+9, 709), fill="#FFE58B")
+        else:
+            _draw_turtle(draw, 570, 755, 0.9, phase)
+            for x, y, s in ((320,750,0.55),(395,800,0.45),(440,700,0.4),(280,840,0.38)):
+                draw.ellipse((x-32*s,y-18*s,x+32*s,y+18*s), fill="#F5C65A", outline="#9A6C35", width=2)
+                draw.polygon([(x-28*s,y),(x-49*s,y-17*s),(x-49*s,y+17*s)], fill="#F5C65A")
+                draw.ellipse((x+16*s,y-6*s,x+21*s,y-1*s), fill="#28252A")
+        return True
+
     if _is_rooftop(story, scene):
         stages = ["empty", "empty", "empty", "sprout", "flower", "full"]
         stage = stages[min(index, len(stages)-1)]
