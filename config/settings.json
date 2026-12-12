@@ -1,0 +1,21 @@
+{
+  "channel_name": "Tiny Tale Studio",
+  "language": "English",
+  "duration_seconds": 24,
+  "fps": 24,
+  "width": 720,
+  "height": 1280,
+  "scenes": 6,
+  "recurring_characters": [
+    {
+      "id": "milo",
+      "name": "Milo",
+      "description": "A cheerful cartoon boy with warm brown hair, a teal hoodie, navy shorts and orange sneakers."
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "description": "A curious cartoon girl with dark curly hair, a coral dress, yellow shoes and a little purple backpack."
+    }
+  ]
+}
