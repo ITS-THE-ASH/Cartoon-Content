@@ -75,14 +75,14 @@ def publish_instagram(video_path: str, caption: str):
     # Resumable local-file upload is available for supported Facebook Login for Business app configurations.
     create = requests.post(
         f"{graph}/{ig_user}/media",
-        data={"media_type": "REELS", "upload_type": "resumable",
+        data={"media_type": "REELS", "upload_type": "resumable", "share_to_feed": "true",
               "caption": caption[:2200], "access_token": token},
         timeout=60
     )
     create.raise_for_status()
     data = create.json()
     container_id = data.get("id")
-    upload_uri = data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{version}/{container_id}"
+    upload_uri = data.get("uri") or data.get("upload_uri") or f"https://rupload.facebook.com/ig-api-upload/{version}/{container_id}"
     if not container_id:
         raise RuntimeError(f"Meta did not return a media container ID: {data}")
 
@@ -103,7 +103,7 @@ def publish_instagram(video_path: str, caption: str):
 
     status_url = f"{graph}/{container_id}"
     state = None
-    for _ in range(10):
+    for _ in range(5):
         check = requests.get(status_url, params={"fields": "status_code", "access_token": token}, timeout=60)
         check.raise_for_status()
         state = check.json().get("status_code")
@@ -111,7 +111,7 @@ def publish_instagram(video_path: str, caption: str):
             break
         if state in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram container processing failed: {state}")
-        time.sleep(15)
+        time.sleep(60)
     if state != "FINISHED":
         raise TimeoutError(f"Instagram processing did not finish; last state was {state}")
 
