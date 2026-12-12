@@ -54,6 +54,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           DEMO_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.demo || false }}
           ENABLE_PUBLISHING: ${{ vars.ENABLE_PUBLISHING }}
+          ENABLE_YOUTUBE_PUBLISHING: ${{ vars.ENABLE_YOUTUBE_PUBLISHING }}
+          ENABLE_INSTAGRAM_PUBLISHING: ${{ vars.ENABLE_INSTAGRAM_PUBLISHING }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
