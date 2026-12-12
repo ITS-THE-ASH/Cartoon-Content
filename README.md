@@ -19,7 +19,7 @@ This is illustrated 2.5D motion graphics, not true 3D character animation or gen
 
 ## Setup
 
-Read docs/SETUP.md. Publishing stays OFF until ENABLE_PUBLISHING=true is configured.
+Read docs/SETUP.md. Publishing stays OFF until ENABLE_PUBLISHING=true and the individual ENABLE_YOUTUBE_PUBLISHING / ENABLE_INSTAGRAM_PUBLISHING switches are configured.
 
 ## Schedule
 
