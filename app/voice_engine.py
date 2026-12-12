@@ -129,7 +129,7 @@ def make_music(output_path: str, duration: int, sample_rate: int = 22050):
     t = np.arange(count, dtype=np.float32) / sample_rate
     for bar, start in enumerate(range(0, duration, 4)):
         end = min(count, (start + 4) * sample_rate)
-        local_t = t[:end-start]
+        local_t = t[:end-start*sample_rate]
         envelope = np.minimum(1.0, local_t * 2.0) * np.minimum(
             1.0, np.maximum(0.0, (4.0-local_t)/0.8)
         )
