@@ -138,14 +138,21 @@ def _instagram(video_path, caption):
 
 def publish_both(video_path, story, run_id):
     if not publishing_enabled():
-        return [{"status":"skipped","reason":"ENABLE_PUBLISHING is not true"}]
+        return [{"status":"skipped","reason":"Global ENABLE_PUBLISHING is not true"}]
     prior = load_run(run_id)
     caption = story.get("title","") + "\n" + story.get("description","") + "\n#CartoonStories #Reels #Shorts"
+    targets = [
+        ("youtube", os.getenv("ENABLE_YOUTUBE_PUBLISHING", "false").lower() == "true",
+         lambda:_youtube(video_path,story.get("title","Cartoon Story"),story.get("description",""))),
+        ("instagram", os.getenv("ENABLE_INSTAGRAM_PUBLISHING", "false").lower() == "true",
+         lambda:_instagram(video_path,caption)),
+    ]
     results = []
-    for platform, action in (
-        ("youtube",lambda:_youtube(video_path,story.get("title","Cartoon Story"),story.get("description",""))),
-        ("instagram",lambda:_instagram(video_path,caption)),
-    ):
+    for platform, enabled, action in targets:
+        if not enabled:
+            results.append({"status":"skipped","platform":platform,
+                            "reason":f"ENABLE_{platform.upper()}_PUBLISHING is not true"})
+            continue
         if prior.get(platform,{}).get("status") == "published":
             results.append({"status":"already_published","platform":platform,
                             "remote_id":prior[platform].get("remote_id")})
