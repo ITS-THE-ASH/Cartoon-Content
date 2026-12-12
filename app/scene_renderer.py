@@ -4,6 +4,7 @@ import math
 import random
 from PIL import Image, ImageDraw, ImageFont
 from .character_engine import draw_character
+from .story_visuals import draw_story_background, draw_story_props
 
 W, H = 720, 1280
 
@@ -189,6 +190,7 @@ def render_frame(background: Image.Image, scene: dict, index: int, story: dict,
     d=ImageDraw.Draw(img)
     phase=frame_index/max(1,total_frames-1)
     world=_world(scene)
+    draw_story_background(d, scene, story, index, phase, world)
     if world in ("underwater","space"):
         for j in range(8):
             x=(j*101+int(phase*75))%W; y=(j*147+frame_index*3)%980
@@ -201,7 +203,8 @@ def render_frame(background: Image.Image, scene: dict, index: int, story: dict,
     if world=="underwater": ground=1080
     draw_character(d,"milo",235+shift,ground,1.28,phase,mood)
     draw_character(d,"luna",490-shift,ground,1.18,phase+0.25,mood)
-    _draw_prop(d,str(scene.get("prop","sparkles")),360,750,1.05,phase)
+    if not draw_story_props(d, scene, story, index, phase, world):
+        _draw_prop(d,str(scene.get("prop","sparkles")),360,750,1.05,phase)
     if action in ("celebrate","wave","help"):
         for j in range(5):
             x=155+j*105; y=650+int(math.sin(phase*2*math.pi+j)*16)
@@ -209,9 +212,9 @@ def render_frame(background: Image.Image, scene: dict, index: int, story: dict,
     if index==0:
         d.rounded_rectangle((38,35,682,103),radius=25,fill="#172D44")
         d.text((62,52),str(story.get("title","A Little Adventure"))[:34],font=_font(31),fill="#FFF8E6")
-    text=str(scene.get("narration","A new adventure begins."))
+    text=" ".join(x for x in (str(scene.get("narration","A new adventure begins.")), str(scene.get("dialogue",""))) if x)
     d.rounded_rectangle((32,1123,688,1238),radius=27,fill="#122B42",outline="#F6E2B4",width=3)
-    f=_font(25); lines=[]; current=""
+    f=_font(21); lines=[]; current=""
     for word in text.split():
         candidate=(current+" "+word).strip()
         if d.textbbox((0,0),candidate,font=f)[2]>590 and current:
@@ -219,6 +222,6 @@ def render_frame(background: Image.Image, scene: dict, index: int, story: dict,
         else:
             current=candidate
     if current: lines.append(current)
-    for row,line in enumerate(lines[:2]):
-        d.text((62,1144+row*37),line,font=f,fill="#FFFFFF")
+    for row,line in enumerate(lines[:3]):
+        d.text((62,1134+row*29),line,font=f,fill="#FFFFFF")
     return img
