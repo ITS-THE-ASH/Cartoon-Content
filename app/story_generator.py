@@ -208,6 +208,91 @@ STORIES = [
 
 ]
 
+
+# Additional offline stories keep production varied when the optional free API is unavailable.
+STORIES.extend([
+    {
+        "title":"The Rooftop Garden","description":"Milo and Luna turn an empty rooftop into a home for butterflies.","scenes":[
+            ("city","Milo and Luna discover a quiet rooftop above the busy town.","This place could use a little colour.","seed"),
+            ("city","They find empty pots and a packet of tiny flower seeds.","Let's make a garden up here.","flower"),
+            ("city","The friends fill the pots with soil and plant the seeds carefully.","A little water, and now we wait.","watering"),
+            ("city","Small green leaves appear as the sun warms the rooftop.","Look! Our garden is waking up.","sprout"),
+            ("city","Bright flowers open and butterflies visit from nearby trees.","We made a tiny garden in the sky.","butterfly"),
+            ("city","The rooftop becomes a peaceful place for neighbours and butterflies.","A little green space can make a whole town smile.","flower")
+        ]
+    },
+    {
+        "title":"The Friendly Lighthouse","description":"Two friends help a little boat find its way home.","scenes":[
+            ("beach","Milo and Luna walk along the shore as a soft mist rolls over the sea.","The lighthouse looks very far away today.","lighthouse"),
+            ("beach","They notice a small toy boat bobbing gently near the sand.","It must have drifted away from someone.","boat"),
+            ("beach","The friends place the boat in a safe tide pool and look toward the lighthouse.","Its bright light can guide us.","lighthouse"),
+            ("beach","The lighthouse beam sweeps slowly across the sparkling water.","There is the path through the mist.","light"),
+            ("beach","They spot the boat's owner waiting by a little seaside bench.","We found your boat!","boat"),
+            ("beach","The friends watch the lighthouse glow as the evening sky turns peach.","Helping each other makes every journey safer.","sunset")
+        ]
+    },
+    {
+        "title":"The Missing Music Note","description":"Milo and Luna help a tiny town band finish its happy song.","scenes":[
+            ("city","Milo and Luna hear a cheerful tune coming from the town square.","One little note seems to be missing.","music"),
+            ("city","A small music note-shaped charm rolls behind a flower stand.","Maybe this is the note they need.","music"),
+            ("city","They follow its glittering trail past the clock tower.","The sound is getting closer.","music"),
+            ("city","The charm rests beside a friendly street musician.","I wondered where my lucky charm went.","music"),
+            ("city","The musician plays a gentle melody and the missing note rings clearly.","Now the song is complete!","music"),
+            ("city","Everyone claps softly as the friends dance in the sunny square.","Every little part can make a song special.","music")
+        ]
+    },
+    {
+        "title":"The Dancing Snowflakes","description":"A shy snowflake learns to enjoy its own special dance.","scenes":[
+            ("winter","Milo and Luna watch soft snow fall over a quiet pine forest.","That one snowflake is floating all by itself.","snowflake"),
+            ("winter","A shy snowflake lands on Luna's mitten and sparkles.","Hello, little snowflake.","snowflake"),
+            ("winter","A gentle breeze lifts it into a slow, swirling dance.","You can dance in your own way.","snowflake"),
+            ("winter","The snowflake twirls between pine branches and glistening icicles.","Look how beautifully it moves!","icicle"),
+            ("winter","More snowflakes join in, each turning in a different pattern.","Everyone has a special dance.","snowflake"),
+            ("winter","The forest shines beneath a blanket of sparkling snow.","Being yourself makes the world more beautiful.","snowflake")
+        ]
+    },
+    {
+        "title":"The Lost Balloon","description":"Milo and Luna help a colourful balloon return to a birthday picnic.","scenes":[
+            ("meadow","Milo and Luna spot a bright red balloon caught beside a garden gate.","Someone must be missing this balloon.","balloon"),
+            ("meadow","They gently free the ribbon from a low branch.","Hold it carefully so it does not float away.","balloon"),
+            ("meadow","The friends follow a trail of tiny paper stars through the meadow.","The picnic must be nearby.","stars"),
+            ("meadow","They find a birthday picnic beneath a big shady tree.","We found where the balloon belongs!","picnic"),
+            ("meadow","A happy child takes the balloon and smiles at the friends.","Thank you for bringing it back.","balloon"),
+            ("meadow","The friends join the picnic as balloons bob in the warm sunshine.","A small kindness can make a birthday brighter.","balloon")
+        ]
+    },
+    {
+        "title":"The Secret of the Old Clock","description":"Two friends discover that a quiet clock tower keeps the town's memories.","scenes":[
+            ("city","Milo and Luna hear a gentle chime from an old clock tower.","I wonder what makes that sound so special.","clock"),
+            ("city","They find a little door with painted stars beside the clock.","There may be a story hidden here.","key"),
+            ("city","Inside, they discover drawings and keepsakes from town celebrations.","These are memories from long ago.","book"),
+            ("city","A tiny bell moves as the clock begins its next bright chime.","The clock is sharing another moment.","bell"),
+            ("city","The friends add a drawing of their own happy day.","Now our memory belongs here too.","book"),
+            ("city","The clock rings over the sunny town square as neighbours wave.","Every day can become a lovely memory.","clock")
+        ]
+    },
+    {
+        "title":"The Moon Rabbit's Postcard","description":"Milo and Luna help a space traveller deliver a postcard across the stars.","scenes":[
+            ("space","Milo and Luna see a small glowing postcard drifting near their rocket.","It has a tiny moon stamp.","postcard"),
+            ("space","A friendly moon rabbit explains that the postcard belongs on a nearby moon.","I promised to send it to my cousin.","rocket"),
+            ("space","The friends follow a trail of twinkling stars between colourful planets.","The little moon is just ahead.","star"),
+            ("space","They land beside a silver crater where a small mailbox glows.","We found the moon mailbox!","mailbox"),
+            ("space","The rabbit places the postcard inside and waves toward the stars.","I hope it brings a smile.","postcard"),
+            ("space","The friends watch the mailbox sparkle beneath a beautiful galaxy.","A kind message can travel a very long way.","star")
+        ]
+    },
+    {
+        "title":"The Shell That Sang","description":"Two friends find a musical shell and return it to a gentle sea turtle.","scenes":[
+            ("underwater","Milo and Luna hear a soft humming sound beneath a coral arch.","It sounds like a tiny song.","shell"),
+            ("underwater","They discover a pearly shell that hums when the current passes.","I think this shell is special.","shell"),
+            ("underwater","A little fish explains that the shell belongs to an old sea turtle.","The turtle misses its favourite song.","fish"),
+            ("underwater","The friends follow bubbles through a garden of swaying sea plants.","Let's bring the song back home.","bubbles"),
+            ("underwater","They give the shell to the turtle, who smiles at its familiar melody.","I remember this lovely sound!","shell"),
+            ("underwater","Colourful fish swirl around the friends as the reef glows softly.","A shared song makes everyone feel welcome.","fish")
+        ]
+    }
+])
+
 def _local_story(settings: dict, episode_id: str) -> dict:
     digest = hashlib.sha256(episode_id.encode("utf-8")).digest()
     index = int.from_bytes(digest[8:12], "big") % len(STORIES)
