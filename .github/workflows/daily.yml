@@ -40,7 +40,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Test renderer
-        run: python -m pytest -q
+        run: |
+          pip install pytest
+          python -m pytest -q
         # Install pytest only for this validation step.
         # requirements-dev are intentionally avoided in the production runtime.
 
