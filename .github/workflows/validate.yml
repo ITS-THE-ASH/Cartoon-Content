@@ -8,6 +8,7 @@ on:
       - "config/**"
       - "requirements.txt"
       - "tests/**"
+      - "series/**"
       - ".github/workflows/**"
   workflow_dispatch:
 
