@@ -63,7 +63,7 @@ Official references:
 
 ## 4. Enable automatic posting
 
-Publishing is OFF by default.
+Publishing is OFF by default. A second independent switch is required for each platform: ENABLE_YOUTUBE_PUBLISHING and ENABLE_INSTAGRAM_PUBLISHING. This lets you validate YouTube without unexpectedly posting an Instagram Reel.
 
 1. Complete YouTube and Instagram credential setup.
 2. Open repository Settings → Secrets and variables → Actions → Variables.
