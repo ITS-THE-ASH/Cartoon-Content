@@ -1,7 +1,7 @@
 {
   "channel_name": "Tiny Tale Studio",
   "language": "English",
-  "duration_seconds": 24,
+  "duration_seconds": 30,
   "fps": 24,
   "width": 720,
   "height": 1280,
@@ -10,12 +10,12 @@
     {
       "id": "milo",
       "name": "Milo",
-      "description": "A cheerful cartoon boy with warm brown hair, a teal hoodie, navy shorts and orange sneakers."
+      "description": "A cheerful shaded 2.5D cartoon boy with warm brown swept hair, a teal hoodie, navy shorts, orange trainers and expressive brown eyes."
     },
     {
       "id": "luna",
       "name": "Luna",
-      "description": "A curious cartoon girl with dark curly hair, a coral dress, yellow shoes and a little purple backpack."
+      "description": "A curious shaded 2.5D cartoon girl with dark curls, a coral-pink outfit, golden shoes, a small star hair clip and expressive brown eyes."
     }
   ]
 }
