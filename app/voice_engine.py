@@ -49,6 +49,6 @@ def mix_audio(video_path: str, voice_path: str | None, music_path: str, output_p
         filter_complex = "[1:a]volume=0.18[a]"
         audio_map = "[a]"
     cmd += ["-filter_complex", filter_complex, "-map", "0:v:0", "-map", audio_map,
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
             "-t", str(duration), "-movflags", "+faststart", output_path]
     subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
