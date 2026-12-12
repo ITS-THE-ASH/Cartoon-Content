@@ -1,99 +1,95 @@
-# Setup and activation
+# Fully unattended, zero-additional-cost setup
 
-## 1. Add a Gemini API key
+## Daily operation
 
-1. Open [Google AI Studio](https://aistudio.google.com/).
-2. Create an API key.
-3. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Name the secret `GEMINI_API_KEY`.
+GitHub Actions runs at 12:00 and 19:00 India Standard Time. Each run creates one original cartoon episode, renders six animated scenes, adds narration and original synthesized music, then publishes to YouTube Shorts and Instagram Reels when credentials are configured.
 
-The default model is `gemini-3.5-flash-lite`, which Google currently lists with free-tier text input/output. Free access is limited to eligible models and rate quotas; Google may change availability. If the model is unavailable to your project, check the AI Studio Rate Limits dashboard and do not switch on billing for this no-cost build.
+There is no Google Flow step, no daily clip download, no local computer requirement, no paid API and no paid hosting fallback.
+
+## Visual scope
+
+The renderer draws layered world-specific backgrounds (forest, meadow, underwater, winter, beach, space, city and sky), recurring shaded cartoon characters, animated limbs/body bob, floating props and subtitles. It renders movement frame-by-frame rather than only zooming a still image. This is stylized 2.5D motion graphics, not true generative 3D or text-to-video.
+
+## 1. Optional Gemini API key
+
+Local story templates produce videos without any AI key. To improve story variation, optionally add a Gemini Developer API key:
+
+1. Open https://aistudio.google.com/apikey.
+2. Create an API key on a model available on the free API tier.
+3. Add it as repository Actions secret GEMINI_API_KEY.
+4. Default model is gemini-3.8-flash. If it is unavailable to your account, set repository Actions variable GEMINI_MODEL to a currently available free text model.
+
+A Google AI Pro subscription does not automatically supply Gemini Developer API credits. The API free tier has model and rate limits. If the key is missing, model unavailable, request fails or quota is exhausted, the job falls back to local story templates. It never switches to a paid model or provider.
 
 Official pricing: https://ai.google.dev/gemini-api/docs/pricing
 
-## 2. Run a cloud rendering test (no API key needed)
+## 2. Enable YouTube publishing (one time)
 
-1. Open the repository's **Actions** tab.
-2. Select **Daily Cartoon Factory**.
-3. Select **Run workflow**.
-4. Leave the `demo` input checked and run it.
-5. Wait for the cloud job to finish.
-6. Open the completed run and download the `cartoon-episode-...` artifact.
-
-This test uses a built-in demo story, renders six scenes and creates a vertical MP4 on GitHub's hosted runner. It does not publish anything.
-
-## 3. Turn on AI story generation
-
-After the demo works:
-1. Add the `GEMINI_API_KEY` secret described above.
-2. Run **Daily Cartoon Factory** manually again.
-3. Uncheck the `demo` input.
-4. Download and inspect the MP4 artifact.
-
-Scheduled runs use AI mode and need the Gemini key.
-
-## 4. Enable YouTube uploads
-
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable **YouTube Data API v3**.
+1. In Google Cloud Console, create a project and enable YouTube Data API v3.
 2. Configure OAuth consent and create an OAuth client.
-3. Authorize the YouTube channel with the scope `https://www.googleapis.com/auth/youtube.upload` and obtain a refresh token with offline access.
-4. Add these GitHub Actions secrets:
-   - `YOUTUBE_CLIENT_ID`
-   - `YOUTUBE_CLIENT_SECRET`
-   - `YOUTUBE_REFRESH_TOKEN`
-5. Add secret `YOUTUBE_PRIVACY_STATUS` with value `private` for initial tests. Change it to `public` only after you verify the upload and your audience settings.
+3. Authorize your channel with scope https://www.googleapis.com/auth/youtube.upload and obtain an offline refresh token.
+4. Add these repository Actions secrets:
+   - GOOGLE_CLIENT_ID
+   - GOOGLE_CLIENT_SECRET
+   - YOUTUBE_REFRESH_TOKEN
+5. Set Actions variable YOUTUBE_PRIVACY_STATUS to private for the first test. Change to public only after verifying an upload.
 
-The uploader uses YouTube's resumable upload endpoint. Some new/unverified API projects may have restrictions on public uploads; follow Google's current API verification and audit requirements.
+The uploader uses videos.insert with a resumable upload. YouTube currently documents a dedicated default upload quota bucket of 100 uploads per day; two scheduled uploads are within that default, subject to account/project restrictions.
 
-Official guide: https://developers.google.com/youtube/data/guides/uploading_a_video
+Official guide: https://developers.google.com/youtube/v3/guides/uploading_a_video
 
-## 5. Enable Instagram Reels uploads
+## 3. Enable Instagram Reels publishing (one time)
 
-1. Use an Instagram Professional account (Creator or Business).
-2. Configure a Meta developer app with the supported **Facebook Login for Business** flow for resumable direct-file upload.
-3. Link the Instagram Professional account to the required Facebook Page and grant the app current content-publishing permissions.
-4. Add repository Actions secrets:
-   - `INSTAGRAM_USER_ID`
-   - `INSTAGRAM_ACCESS_TOKEN`
-5. If required, set repository Actions variable `META_GRAPH_API_VERSION` to a currently supported Graph API version. The default is `v26.0`; verify that version in Meta's current documentation.
+Meta's documented Reel flow creates a media container with a publicly reachable video_url, polls until the container is FINISHED, then calls media_publish. To provide a URL without paying for hosting, this workflow temporarily uploads the MP4 to your own Google Drive, grants anyone:reader access, lets Meta fetch and process the video, then deletes the temporary Drive file after publishing. If Meta processing times out, the Drive file is retained for retry.
 
-The Instagram adapter requests a resumable Reel container, uploads the MP4 bytes directly to Meta's upload URI, checks processing status, then publishes the container. This avoids paid video hosting. Meta's resumable upload support depends on the app's login configuration and permissions; the ordinary video_url publishing flow has different requirements.
+1. Use an Instagram Professional (Creator or Business) account.
+2. Configure a Meta developer app with Instagram API and Facebook Login.
+3. Link the Professional Instagram account to a Facebook Page.
+4. Grant the required publishing permissions, typically instagram_basic, instagram_content_publish, pages_show_list and pages_read_engagement; complete App Review/permissions as required.
+5. Add Actions secrets:
+   - INSTAGRAM_USER_ID
+   - INSTAGRAM_ACCESS_TOKEN (a Page access token with content-publishing permission)
+6. In Google Cloud Console, enable Google Drive API.
+7. Authorize a separate offline refresh token with scope https://www.googleapis.com/auth/drive.file.
+8. Add that token as Actions secret DRIVE_REFRESH_TOKEN.
+9. Use the same GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. DRIVE_FOLDER_ID is optional; if absent, temporary files go in Drive root.
+10. Set META_GRAPH_API_VERSION to a version supported by your Meta app (default v27.0; verify in Meta Developer Dashboard).
+
+The YouTube and Drive refresh tokens are separate because their OAuth scopes differ.
 
 Official references:
 - https://developers.facebook.com/docs/instagram-platform/
 - https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api
 
-## 6. Enable posting
+## 4. Enable automatic posting
 
-Publishing is OFF unless you explicitly enable it.
+Publishing is OFF by default.
 
-1. First complete a demo render and inspect the video.
-2. Configure and test your platform credentials.
-3. Open **Settings → Secrets and variables → Actions → Variables**.
-4. Add variable `ENABLE_PUBLISHING` = `true`.
-5. For your first YouTube upload, keep `YOUTUBE_PRIVACY_STATUS=private`.
-6. Trigger one manual non-demo run and verify the result in YouTube and Instagram.
-7. After validation, set YouTube privacy to `public` if you want immediate public posting.
+1. Complete YouTube and Instagram credential setup.
+2. Open repository Settings → Secrets and variables → Actions → Variables.
+3. Add ENABLE_PUBLISHING with value true.
+4. Keep YOUTUBE_PRIVACY_STATUS=private for the first live test.
+5. Run Daily Cartoon Factory manually with demo unchecked.
+6. Verify the upload results in output/.../publishing.json and on both platforms.
+7. Set YOUTUBE_PRIVACY_STATUS=public only when ready.
 
-To stop uploads, set `ENABLE_PUBLISHING` to `false` or remove the variable.
+To test one destination at a time, add only that platform's secrets. Missing credentials result in skipped, not a false success.
 
-## 7. Output specification
+## 5. Schedule and safety
 
-- 720 × 1280 vertical video
-- 24 frames per second
-- 24 seconds nominal runtime
-- Six illustrated scenes
-- Fixed recurring designs for Milo and Luna
-- Camera zoom/pan movement between scenes
-- eSpeak narration and a procedurally synthesized original music bed
+- 12:00 IST / 06:30 UTC: first episode.
+- 19:00 IST / 13:30 UTC: second episode.
+- GitHub scheduled workflows can start late; exact-minute posting is not guaranteed.
+- automation/publish-ledger.json tracks successful platform IDs to avoid duplicate uploads when the same run is rerun. It stores no tokens.
+- Artifacts are retained for three days for troubleshooting.
+- A configured upload failure makes the workflow fail visibly. There is no paid fallback.
 
-**This is 2.5D illustrated animation, not full 3D character animation or text-to-video generation.** The characters are drawn as procedural vector-style art and moved by scene composition and camera effects. Free, unattended, hosted generative image/video services with guaranteed daily capacity are not assumed.
+## 6. Zero-cost boundaries
 
-## 8. Free-tier limits and reliability
+No paid APIs, GPU, storage or fallback. Gemini is optional and only uses the free API tier. Instagram temporary hosting uses your own Google Drive quota; the MP4 is deleted after Meta finishes ingesting it. Ensure the Google account has enough Drive space. GitHub runner usage and all provider quotas remain subject to current limits and policies. Free providers cannot guarantee service level or exact cron start time.
 
-- No paid APIs, hosting, storage, or automatic paid fallback.
-- Gemini free-tier eligibility and quotas may vary by model/project and change over time. A quota error stops that run.
-- GitHub Actions standard hosted runners are free for public repositories under current GitHub policy. Scheduled runs can be delayed or skipped under GitHub's scheduling rules.
-- Instagram and YouTube require account setup, tokens, permissions and continued API access.
-- Artifacts are retained for three days and are not permanent storage.
-- Two daily runs are best-effort automation, not a guaranteed service-level commitment.
+## 7. Safe test
+
+Use Actions → Validate and demo-render → Run workflow. It uses local story templates, needs no secrets and cannot publish. Download the artifact after completion.
+
+For a full production render without posting, run Daily Cartoon Factory manually with demo unchecked while ENABLE_PUBLISHING is absent or false.
