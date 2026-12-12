@@ -1,0 +1,71 @@
+name: Daily Cartoon Factory
+
+on:
+  schedule:
+    # 12:00 IST
+    - cron: "30 6 * * *"
+    # 19:00 IST
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Render a sample episode without calling Gemini"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  create-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install FFmpeg and voice engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Test renderer
+        run: python -m pytest -q
+        # Install pytest only for this validation step.
+        # requirements-dev are intentionally avoided in the production runtime.
+
+      - name: Render episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          DEMO_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.demo || false }}
+          ENABLE_PUBLISHING: ${{ vars.ENABLE_PUBLISHING }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: python -m app.main
+
+      - name: Save rendered video artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-episode-${{ github.run_number }}
+          path: output/
+          retention-days: 3
+          if-no-files-found: ignore
