@@ -1,0 +1,180 @@
+{
+  "series": "Leo & Rio's Adventures",
+  "episode_number": 1,
+  "title": "The Little Red Kite",
+  "logline": "When a gust sends Leo's kite into a tree, Rio spots where it is tangled and helps Leo ask a park worker to retrieve it safely.",
+  "duration_target_seconds": 45,
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "character_refs": {
+    "leo": "Use the user-supplied Leo image as the immutable character reference. Keep the small original red-kite shirt emblem, blue T-shirt, yellow shorts and dark wristwatch.",
+    "rio": "Use the recurring scarlet macaw design from series/leo_rio/character_bible.md. Red body and head, yellow upper-wing band, blue flight feathers, ivory-and-dark curved beak, white facial patch and long tail."
+  },
+  "global_visual_rules": [
+    "Photoreal-detail 3D animated family-film look, expressive faces, soft natural sunlight, believable anatomy and feather detail.",
+    "Every frame must show the action described for that shot; do not use generic repeated character poses.",
+    "Leo and Rio must match the character references exactly in every shot.",
+    "Keep this same sunny city park, large old tree, flower beds, green grass, winding path and wooden bench continuous across scenes.",
+    "The red diamond kite with a yellow border, three yellow ribbon tails and thin white string is the same kite in every scene.",
+    "No captions, subtitles, watermarks, logos or extra limbs in generated frames; captions are added in post.",
+    "No new characters except the adult park worker in scene 5."
+  ],
+  "scenes": [
+    {
+      "number": 1,
+      "duration_seconds": 7,
+      "beat": "Set up the friendship and the kite",
+      "location": "Sunny park beside a large leafy tree and a flower-lined path",
+      "camera": "Wide establishing shot, then a gentle dolly-in to a medium two-shot",
+      "action": "Leo stands on the grass holding the kite spool. Rio perches comfortably on Leo's left shoulder. Leo lifts the red diamond kite into the breeze; its three yellow ribbon tails flutter clearly.",
+      "required_visual_elements": [
+        "Leo matching reference",
+        "Rio matching reference perched on left shoulder",
+        "red diamond kite",
+        "kite spool and visible string",
+        "large leafy park tree",
+        "flower bed",
+        "sunny park path"
+      ],
+      "narration": "On a bright afternoon, Leo and his best friend Rio took their favourite red kite to the park.",
+      "leo_dialogue": "Ready, Rio? Let's make it fly!",
+      "rio_audio": "Two cheerful macaw chirps and a soft wing rustle.",
+      "sound_effects": [
+        "light breeze",
+        "leaves rustling",
+        "soft park birds"
+      ],
+      "continuity": "Establish the red kite design and keep it unchanged in all later shots."
+    },
+    {
+      "number": 2,
+      "duration_seconds": 7,
+      "beat": "The problem",
+      "location": "Same grassy area, looking toward the large tree",
+      "camera": "Medium side shot following the kite upward; tilt up to the kite",
+      "action": "A stronger gust tugs the kite spool. Leo's fingers loosen and the red kite rises away, its string trailing behind. Leo reaches toward the string but does not run blindly; Rio turns sharply and watches the kite.",
+      "required_visual_elements": [
+        "same Leo and Rio",
+        "same red kite now drifting upward",
+        "yellow ribbon tails fluttering",
+        "kite string visibly trailing",
+        "same large tree in the kite's direction"
+      ],
+      "narration": "Suddenly, a gust of wind tugged the string and carried the kite toward the trees.",
+      "leo_dialogue": "Oh no! Our kite!",
+      "rio_audio": "A surprised squawk followed by a quick wing flap.",
+      "sound_effects": [
+        "gust of wind",
+        "kite fabric flutter",
+        "quick footsteps on grass"
+      ],
+      "continuity": "The kite must be moving from the open grass toward the same tree established in scene 1."
+    },
+    {
+      "number": 3,
+      "duration_seconds": 7,
+      "beat": "Rio spots the kite",
+      "location": "Canopy of the same large tree",
+      "camera": "Rio's point of view through leaves, then a close-up of the kite snagged on a low sturdy branch",
+      "action": "The kite becomes gently caught by its string on a low, sturdy branch. Rio flies up and lands on a neighbouring branch, looking directly at the tangled string and then down toward Leo.",
+      "required_visual_elements": [
+        "same red kite visibly caught on branch",
+        "white string wrapped around one branch",
+        "yellow ribbon tails hanging freely",
+        "Rio perched beside the kite",
+        "recognisable tree leaves and branches"
+      ],
+      "narration": "Rio spotted the kite tangled on a branch and quickly found a way to show Leo where it was.",
+      "leo_dialogue": "You found it, Rio!",
+      "rio_audio": "A loud happy squawk from the branch.",
+      "sound_effects": [
+        "macaw wing beats",
+        "leaves shaking",
+        "kite fabric lightly flapping"
+      ],
+      "continuity": "The kite remains caught on the same low branch until the park worker retrieves it."
+    },
+    {
+      "number": 4,
+      "duration_seconds": 7,
+      "beat": "Leo follows Rio's clue",
+      "location": "At the base of the same tree",
+      "camera": "Tracking shot behind Leo as he jogs to the tree; cut to a close-up of Rio pointing with his beak",
+      "action": "Rio flies down to a lower branch near Leo and looks back at the tangled string. Leo follows, stops at a safe distance from the branch, and looks up. Rio stays calm and visible.",
+      "required_visual_elements": [
+        "Leo at the base of the same tree looking up",
+        "Rio on a low branch",
+        "kite still visibly tangled above",
+        "kite string visible between branch and kite",
+        "same park path and flower bed in background"
+      ],
+      "narration": "Leo followed Rio to the tree, but the kite was too high to reach safely.",
+      "leo_dialogue": "It's too high for me. I'll ask for help.",
+      "rio_audio": "A gentle chirp and head tilt.",
+      "sound_effects": [
+        "Leo's footsteps stop",
+        "leaves moving in breeze",
+        "quiet park ambience"
+      ],
+      "continuity": "Leo must not climb the tree or throw anything at the kite."
+    },
+    {
+      "number": 5,
+      "duration_seconds": 9,
+      "beat": "Safe teamwork",
+      "location": "Same tree, with a park worker arriving on the path",
+      "camera": "Medium three-shot, then close-up of the worker's reaching pole carefully freeing the string",
+      "action": "A friendly adult park worker arrives carrying a long reaching pole. Leo waits beside the tree while Rio perches on Leo's left forearm. The worker carefully lifts the string free from the low branch; the kite comes down intact and the worker hands it to Leo.",
+      "required_visual_elements": [
+        "Leo matching reference",
+        "Rio perched on Leo's left forearm",
+        "adult park worker in green park uniform",
+        "long reaching pole",
+        "red kite being freed from branch",
+        "kite spool and string"
+      ],
+      "narration": "A park worker came to help. Together, they carefully freed the kite without climbing the tree.",
+      "leo_dialogue": "Thank you for helping us!",
+      "rio_audio": "Happy chirps as the kite is handed back.",
+      "sound_effects": [
+        "pole lightly brushing leaves",
+        "kite fabric rustle",
+        "gentle footsteps"
+      ],
+      "continuity": "Only the park worker uses the pole. Leo and Rio stay safely on the ground."
+    },
+    {
+      "number": 6,
+      "duration_seconds": 8,
+      "beat": "Payoff and friendship",
+      "location": "Open grassy area beside the same path",
+      "camera": "Wide shot of the kite launching, followed by a low-angle shot of the kite in the sky and a close-up of Leo smiling at Rio",
+      "action": "Leo holds the kite spool again. Rio perches on his left shoulder. The red kite rises freely into the sunny sky, its three yellow ribbons streaming behind. Leo laughs and Rio spreads his wings happily.",
+      "required_visual_elements": [
+        "same Leo and Rio",
+        "same red kite flying freely in clear sky",
+        "three yellow ribbon tails",
+        "visible kite string and spool",
+        "same park tree and path in distance"
+      ],
+      "narration": "With the kite flying high again, Leo and Rio celebrated their perfect teamwork.",
+      "leo_dialogue": "We did it, Rio!",
+      "rio_audio": "A joyful macaw squawk and wing flutter.",
+      "sound_effects": [
+        "breeze",
+        "kite flutter",
+        "happy chirps",
+        "light musical ending"
+      ],
+      "continuity": "End on the same red kite and the same two recurring characters. No new outfit or design changes."
+    }
+  ],
+  "publishing": {
+    "status": "disabled_pending_visual_approval",
+    "rule": "Do not publish automatically until three complete Leo & Rio episodes have been reviewed and approved."
+  }
+}
