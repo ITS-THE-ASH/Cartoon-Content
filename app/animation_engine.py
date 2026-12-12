@@ -1,28 +1,43 @@
-"""Create gentle camera motion from still illustrations using FFmpeg."""
+"""Render frame-by-frame character movement and encode each shot with FFmpeg."""
 import subprocess
-from pathlib import Path
+from .scene_renderer import make_background, render_frame, W, H
 
-def make_clip(image_path: str, output_path: str, duration: int, fps: int = 24):
-    frames = duration * fps
-    vf = (
-        "scale=900:1600:force_original_aspect_ratio=increase,"
-        "crop=900:1600,"
-        f"zoompan=z='min(zoom+0.0007,1.07)':"
-        "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-        f"d={frames}:s=720x1280:fps={fps},format=yuv420p"
-    )
+def make_clip(scene: dict, index: int, story: dict, output_path: str,
+              duration: int, fps: int = 24, render_fps: int = 12):
+    background = make_background(scene, index, story)
+    frame_count = max(1, int(duration * render_fps))
     cmd = [
-        "ffmpeg", "-y", "-loop", "1", "-i", image_path,
-        "-vf", vf, "-t", str(duration), "-r", str(fps),
-        "-an", "-c:v", "libx264", "-preset", "veryfast",
-        "-crf", "25", "-movflags", "+faststart", output_path
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+        "-r", str(render_fps), "-i", "pipe:0",
+        "-vf", f"fps={fps}", "-an", "-c:v", "libx264", "-preset", "ultrafast",
+        "-crf", "23", "-pix_fmt", "yuv420p", "-movflags", "+faststart", output_path,
     ]
-    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    try:
+        assert proc.stdin is not None
+        for frame_no in range(frame_count):
+            frame = render_frame(background, scene, index, story, frame_no, frame_count)
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+        stderr = proc.stderr.read() if proc.stderr else b""
+        code = proc.wait()
+        if code:
+            raise RuntimeError(f"FFmpeg failed for scene {index}: {stderr.decode(errors='replace')[-2000:]}")
+    except Exception:
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+        raise
 
-def concatenate(clips, output_path):
-    manifest = Path(output_path).with_suffix(".txt")
-    manifest.write_text("".join(f"file '{Path(p).resolve()}'\n" for p in clips))
+def concatenate(clips: list[str], output_path: str):
+    manifest_path = output_path + ".concat.txt"
+    with open(manifest_path, "w", encoding="utf-8") as manifest:
+        for clip in clips:
+            escaped = str(__import__("pathlib").Path(clip).resolve()).replace("'", "'\\''")
+            manifest.write(f"file '{escaped}'\n")
     subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-        "-i", str(manifest), "-c", "copy", "-movflags", "+faststart", output_path
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat",
+        "-safe", "0", "-i", manifest_path, "-c:v", "libx264", "-preset", "ultrafast",
+        "-crf", "23", "-pix_fmt", "yuv420p", "-r", "24", "-movflags", "+faststart", output_path,
     ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
