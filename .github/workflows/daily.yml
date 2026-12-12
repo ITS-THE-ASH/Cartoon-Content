@@ -1,11 +1,8 @@
 name: Daily Cartoon Factory
 
 on:
-  schedule:
-    # First episode: 12:00 India Standard Time (06:30 UTC)
-    - cron: "30 6 * * *"
-    # Second episode: 19:00 India Standard Time (13:30 UTC)
-    - cron: "30 13 * * *"
+  # Scheduled production is paused until the Leo & Rio generative visual pipeline
+  # has been integrated and three episodes have passed visual review.
   workflow_dispatch:
     inputs:
       demo:
@@ -71,9 +68,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           DEMO_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.demo || false }}
-          ENABLE_PUBLISHING: ${{ vars.ENABLE_PUBLISHING }}
-          ENABLE_YOUTUBE_PUBLISHING: ${{ vars.ENABLE_YOUTUBE_PUBLISHING }}
-          ENABLE_INSTAGRAM_PUBLISHING: ${{ vars.ENABLE_INSTAGRAM_PUBLISHING }}
+          ENABLE_PUBLISHING: "false"
+          ENABLE_YOUTUBE_PUBLISHING: "false"
+          ENABLE_INSTAGRAM_PUBLISHING: "false"
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
